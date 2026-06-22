@@ -12,7 +12,7 @@ pipeline {
         // 3. Clone latest code from GitHub
         stage('Clone Repository') {
             steps {
-                git 'https://github.com/joshisk-git/blog-app.git'
+                git branch: 'main', url: 'https://github.com/joshisk-git/blog-app.git'
             }
         }
 
