@@ -1,0 +1,24 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Delete Post{% endblock %}
+
+{% block content %}
+
+<div class="form-card" style="max-width:500px">
+  <h2 class="form-title" style="color:#e17055">⚠️ Delete Post</h2>
+  <p style="color:#636e72;margin-bottom:24px">
+    Are you sure you want to delete
+    <strong>"{{ post.title }}"</strong>?
+    This action cannot be undone!
+  </p>
+
+  <form method="POST">
+    {% csrf_token %}
+    <div style="display:flex;gap:12px">
+      <button type="submit" class="btn btn-danger">Yes, Delete</button>
+      <a href="{% url 'post_detail' post.pk %}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}
